@@ -1,0 +1,398 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f3fa;
+    color: #29243c;
+}
+
+header {
+    background: linear-gradient(120deg, #4932a8, #8065d9);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.card h2 {
+    color: #543db0;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin: 18px 0 12px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.settings-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d8d3e7;
+    border-radius: 7px;
+    outline: none;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus, textarea:focus {
+    border-color: #7255d3;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+button {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.88;
+}
+
+.add-btn {
+    background: #e9e3ff;
+    color: #593bb5;
+}
+
+.reset-btn {
+    background: #eee;
+    color: #444;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    min-width: 500px;
+}
+
+th, td {
+    border-bottom: 1px solid #eeeaf5;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #eee9ff;
+    color: #5138a7;
+}
+
+td input {
+    min-width: 75px;
+}
+
+.delete-btn {
+    background: #ffe4e4;
+    color: #d32f2f;
+}
+
+.delete-record-btn {
+    background: #ffe4e4;
+    color: #d32f2f;
+    margin-left: 10px;
+}
+
+.calculate-btn {
+    width: 100%;
+    background: #6046bd;
+    color: white;
+    padding: 14px;
+    margin-top: 5px;
+    font-size: 16px;
+}
+
+.calculate-btn:hover {
+    background: #4932a8;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.result-box {
+    background: #f0ecff;
+    padding: 20px 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.result-box p {
+    margin-bottom: 10px;
+    color: #655d78;
+}
+
+.result-box h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.result-section h3 {
+    margin: 20px 0 10px;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.save-btn {
+    background: #218b64;
+    color: white;
+}
+
+.print-btn {
+    background: #4932a8;
+    color: white;
+}
+
+.error {
+    color: #d32f2f;
+    margin-top: 10px;
+    white-space: pre-line;
+}
+
+.success {
+    color: #188653;
+}
+
+.message {
+    margin-top: 12px;
+    color: #188653;
+}
+
+.hint {
+    color: #716b80;
+    font-size: 13px;
+    margin: 8px 0 14px;
+}
+
+.record {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.record button {
+    background: #eee9ff;
+    color: #4932a8;
+}
+
+.record .delete-record-btn {
+    background: #ffe4e4;
+    color: #d32f2f;
+}
+
+.analysis-box {
+    background: #f7f5ff;
+    border-left: 4px solid #7255d3;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.report-heading {
+    text-align: center;
+    border-bottom: 2px solid #4932a8;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.report-heading p {
+    margin-top: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.student-report {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    line-height: 1.5;
+}
+
+.report-total {
+    margin-top: 20px;
+    padding: 12px;
+    background: #f0ecff;
+    border-radius: 8px;
+}
+
+.signature-area {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 55px;
+    text-align: center;
+    gap: 20px;
+}
+
+.signature-area p:last-child {
+    margin-top: 8px;
+}
+
+footer {
+    background: #29243c;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 700px) {
+    .form-grid,
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .student-report {
+        grid-template-columns: 1fr;
+    }
+
+    .signature-area {
+        flex-direction: column;
+        gap: 35px;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: white;
+        color: black;
+        font-size: 11pt;
+    }
+
+    header, footer,
+    .container > .card:not(#resultSection),
+    .report-buttons {
+        display: none !important;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    #resultSection {
+        display: block !important;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+    }
+
+    .result-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .result-box {
+        border: 1px solid #ccc;
+        background: white !important;
+        padding: 12px 5px;
+    }
+
+    th {
+        background: #eee !important;
+        color: black !important;
+    }
+
+    .analysis-box,
+    .report-total {
+        background: white !important;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+
+    table {
+        min-width: 0;
+        font-size: 10pt;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+
+    .signature-area {
+        margin-top: 45px;
+    }
+
+    .result-section h3 {
+        margin-top: 12px;
+    }
+}

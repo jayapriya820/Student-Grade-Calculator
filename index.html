@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎓 Student Grade Calculator</h1>
+    <p>Calculate your academic performance easily</p>
+</header>
+
+<main class="container">
+
+    <!-- STUDENT DETAILS -->
+    <section class="card">
+        <h2>Student Details</h2>
+
+        <div class="form-grid">
+            <div>
+                <label>Student Name</label>
+                <input type="text" id="studentName" placeholder="Enter your name">
+            </div>
+
+            <div>
+                <label>Roll Number</label>
+                <input type="text" id="rollNumber" placeholder="Enter roll number">
+            </div>
+
+            <div>
+                <label>Class</label>
+                <input type="text" id="studentClass" placeholder="Enter your class">
+            </div>
+
+            <div>
+                <label>School / College Name</label>
+                <input type="text" id="schoolName" placeholder="Enter institution name">
+            </div>
+        </div>
+    </section>
+
+    <!-- SUBJECT MARKS -->
+    <section class="card">
+        <div class="section-heading">
+            <h2>Subject Marks</h2>
+            <button class="add-btn" onclick="addSubject()">+ Add Subject</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                        <th>Maximum</th>
+                        <th>Credits</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="subjectBody"></tbody>
+            </table>
+        </div>
+
+        <p class="hint">Add between 1 and 15 subjects.</p>
+    </section>
+
+    <!-- GRADING SCHEME -->
+    <section class="card">
+        <h2>Grading Scheme Settings</h2>
+
+        <div class="form-grid settings-grid">
+            <div>
+                <label>Subject Pass Mark (%)</label>
+                <input type="number" id="passMark" min="0" max="100" step="0.01">
+            </div>
+        </div>
+
+        <h3>Grade Bands</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Minimum Percentage</th>
+                        <th>Grade</th>
+                        <th>Grade Points</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="gradeBandBody"></tbody>
+            </table>
+        </div>
+
+        <div class="buttons">
+            <button class="add-btn" onclick="addGradeBand()">+ Add Grade Band</button>
+            <button class="reset-btn" onclick="resetScheme()">Reset to Default</button>
+            <button class="save-btn" onclick="saveScheme()">Save Grading Scheme</button>
+        </div>
+
+        <p id="schemeMessage" class="message"></p>
+    </section>
+
+    <!-- RANKING MODE -->
+    <section class="card">
+        <h2>Class Ranking Mode</h2>
+
+        <p class="hint">
+            Paste the class students' total marks below, separated by commas or new lines.
+            Include your own total marks. Other students' names will not be displayed.
+        </p>
+
+        <label>Class Total Marks</label>
+        <textarea id="classTotals"
+            rows="4"
+            placeholder="Example: 450, 420, 390, 475, 410"></textarea>
+    </section>
+
+    <!-- CALCULATE -->
+    <section class="card">
+        <button class="calculate-btn" onclick="calculateGrade()">
+            Calculate Grade
+        </button>
+
+        <p id="error" class="error" aria-live="polite"></p>
+        <p id="errorCount" class="hint"></p>
+    </section>
+
+    <!-- RESULT / REPORT CARD -->
+    <section class="card result-section" id="resultSection">
+
+        <div class="report-heading">
+            <h2 id="reportSchool">Academic Performance Report</h2>
+            <p>STUDENT GRADE REPORT CARD</p>
+        </div>
+
+        <div class="student-report">
+            <p><strong>Student Name:</strong> <span id="reportName">-</span></p>
+            <p><strong>Roll Number:</strong> <span id="reportRoll">-</span></p>
+            <p><strong>Class:</strong> <span id="reportClass">-</span></p>
+        </div>
+
+        <div class="result-grid">
+            <div class="result-box">
+                <p>Total Marks</p>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="result-box">
+                <p>Weighted Percentage</p>
+                <h2 id="percentage">0%</h2>
+            </div>
+
+            <div class="result-box">
+                <p>Overall Grade</p>
+                <h2 id="grade">-</h2>
+            </div>
+
+            <div class="result-box">
+                <p>GPA / 10</p>
+                <h2 id="gpa">0.00</h2>
+            </div>
+        </div>
+
+        <h3 id="status"></h3>
+
+        <h3>Subject-wise Results</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody id="resultBody"></tbody>
+            </table>
+        </div>
+
+        <div class="analysis-box">
+            <h3>Performance Analysis</h3>
+            <p><strong>Best Subject:</strong> <span id="bestSubject">-</span></p>
+            <p><strong>Weakest Subject:</strong> <span id="weakSubject">-</span></p>
+            <p><strong>Improvement Suggestion:</strong> <span id="improvement">-</span></p>
+        </div>
+
+        <div class="analysis-box" id="rankingResult">
+            <h3>Class Ranking</h3>
+            <p><strong>Your Rank:</strong> <span id="rank">-</span></p>
+            <p><strong>Class Average:</strong> <span id="classAverage">-</span></p>
+        </div>
+
+        <div class="report-total">
+            <p><strong>Total in Words:</strong> <span id="totalWords">-</span></p>
+        </div>
+
+        <div class="signature-area">
+            <div>
+                <p>________________________</p>
+                <p>Class Teacher Signature</p>
+            </div>
+            <div>
+                <p>________________________</p>
+                <p>Principal Signature</p>
+            </div>
+        </div>
+
+        <div class="buttons report-buttons">
+            <button onclick="saveResult()" class="save-btn">Save Result</button>
+            <button onclick="window.print()" class="print-btn">Print Report</button>
+        </div>
+    </section>
+
+    <!-- SAVED RECORDS -->
+    <section class="card">
+        <h2>Saved Student Records</h2>
+        <div id="savedRecords">No saved records yet.</div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Student Grade Calculator | Academic Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
